@@ -1,25 +1,33 @@
-# taf-jellyfish
+# Jellyfish
 
-TAFFISH wrapper for [Jellyfish](https://github.com/gmarcais/Jellyfish), a fast
-multi-threaded k-mer counter for DNA sequence data.
+Jellyfish counts k-mers in DNA sequences and reports their frequencies as tables or histograms.
 
-This app packages upstream Jellyfish 2.3.1 as a TAFFISH executable package:
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-```sh
-taf-jellyfish jellyfish count -m 21 -s 100M -t 8 -C -o reads.jf reads.fa
-taf-jellyfish jellyfish dump -c reads.jf > reads.kmers.tsv
-taf-jellyfish jellyfish histo reads.jf > reads.histo.tsv
-taf-jellyfish jellyfish query reads.jf ACGTACGTACGTACGTACGTA
-```
+**TAFFISH Tool** · `jellyfish` · `2.3.1-r1` · [Upstream](https://github.com/gmarcais/Jellyfish) · [TAFFISH Hub](https://taffish.github.io/en/apps/jellyfish/2.3.1-r1/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-After the TAFFISH Hub index has been updated:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
 
 ```sh
 taf update
-taf install jellyfish
+taf install jellyfish 2.3.1-r1
 ```
+
+## Quick Start
+
+Provide the uncompressed FASTA file `reads.fa` in a writable directory. Use a new output name for `reads.jf`.
+
+```sh
+taf-jellyfish-v2.3.1-r1 jellyfish count -m 21 -s 100M -t 8 -C -o reads.jf reads.fa
+```
+
+The canonical 21-mer counts are stored in `reads.jf`. Use `jellyfish stats` to inspect the database.
 
 ## Usage
 
@@ -64,7 +72,7 @@ Read compressed FASTA/FASTQ through a pipe:
 gunzip -c reads.fa.gz | taf-jellyfish jellyfish count -m 21 -s 100M -t 4 -C -o reads.jf /dev/fd/0
 ```
 
-## Command-Mode Notes
+### Command-Mode Notes
 
 This is a thin TAFFISH tool wrapper:
 
@@ -98,7 +106,53 @@ taf-jellyfish -- --help
 taf-jellyfish -- --version
 ```
 
-## Container Contents
+### TAFFISH help
+
+```sh
+taf-jellyfish-v2.3.1-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/jellyfish/2.3.1-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+Jellyfish reads FASTA or FASTQ and stores counts in a `.jf` database. Text exports include FASTA-like records, a table of k-mers and counts, and a count histogram.
+
+## Technical Details
+
+Release: [v2.3.1-r1](https://github.com/taffish/jellyfish/tree/v2.3.1-r1) · [Package manifest](https://github.com/taffish/jellyfish/blob/2eadadb45a691094ca239448387b063512dc7c57/taffish.toml) · Image: `ghcr.io/taffish/jellyfish:2.3.1-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [Jellyfish](https://github.com/gmarcais/Jellyfish), a fast
+multi-threaded k-mer counter for DNA sequence data.
+
+This app packages upstream Jellyfish 2.3.1 as a TAFFISH executable package:
+
+```sh
+taf-jellyfish jellyfish count -m 21 -s 100M -t 8 -C -o reads.jf reads.fa
+taf-jellyfish jellyfish dump -c reads.jf > reads.kmers.tsv
+taf-jellyfish jellyfish histo reads.jf > reads.histo.tsv
+taf-jellyfish jellyfish query reads.jf ACGTACGTACGTACGTACGTA
+```
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+Install this release from TAFFISH Hub:
+
+```sh
+taf update
+taf install jellyfish
+```
+
+</details>
+
+<details>
+<summary>Container Contents</summary>
 
 The image builds Jellyfish 2.3.1 from the official release tarball and includes:
 
@@ -111,7 +165,15 @@ It does not include samtools, SRA Toolkit, assemblers, genome size estimators,
 downstream plotting/reporting tools, or the optional upstream SWIG
 Python/Ruby/Perl language bindings.
 
-## Upstream
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: BSD-3-Clause OR GPL-3.0-only.
+
+### Upstream
 
 - Project: <https://github.com/gmarcais/Jellyfish>
 - Release: <https://github.com/gmarcais/Jellyfish/releases/tag/v2.3.1>
@@ -119,3 +181,7 @@ Python/Ruby/Perl language bindings.
   with bundled third-party components noted in upstream source/license files.
 - Citation: Marcais and Kingsford 2011, doi:10.1093/bioinformatics/btr011,
   PMID:21217122.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
