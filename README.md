@@ -8,6 +8,10 @@ Jellyfish counts k-mers in DNA sequences and reports their frequencies as tables
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+Jellyfish 2.3.1 provides one multithreaded `jellyfish` executable. Its subcommands include `count` for k-mer counting, `query` and `dump` for retrieval, and `histo` and `stats` for summaries.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
