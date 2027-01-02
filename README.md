@@ -2,9 +2,14 @@
 
 Jellyfish counts k-mers in DNA sequences and reports their frequencies as tables or histograms.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+Jellyfish is developed by the [Jellyfish project](https://github.com/gmarcais/Jellyfish). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `jellyfish` · `2.3.1-r1` · [Upstream](https://github.com/gmarcais/Jellyfish) · [TAFFISH Hub](https://taffish.github.io/en/apps/jellyfish/2.3.1-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `jellyfish` · `2.3.1-r1`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/jellyfish/2.3.1-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/jellyfish) and [GHCR](https://github.com/taffish/jellyfish/pkgs/container/jellyfish).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
